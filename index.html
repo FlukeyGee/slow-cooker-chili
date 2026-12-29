@@ -18,7 +18,6 @@
       --text: #fafaf9;
       --muted: #a8a29e;
       --accent: #ea580c;
-      --accent-2: #dc2626;
       --border: rgba(255,255,255,0.09);
       --hero-bg: radial-gradient(circle at 50% 25%, #7c2d12 0%, #29130c 55%, #12100f 100%);
     }
@@ -64,7 +63,7 @@
     }
     .hero-depth {
       position: relative;
-      height: 168px;
+      height: 176px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -73,7 +72,7 @@
     }
     .hero-big-text {
       position: absolute;
-      top: 10px;
+      top: 8px;
       left: 0; right: 0;
       font-size: 86px;
       font-weight: 900;
@@ -85,10 +84,20 @@
     .mascot {
       position: relative;
       z-index: 2;
-      width: 152px;
-      height: 152px;
-      margin-top: 18px;
-      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.55));
+      width: 158px;
+      height: 158px;
+      margin-top: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 3px solid rgba(255,255,255,0.18);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.55);
+      background: #1c1917;
+    }
+    .mascot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .hero-meta {
       font-size: 13px;
@@ -480,40 +489,10 @@
       localStorage.setItem('gareth_chili_state_v2', JSON.stringify({ mode, batch, unit, bbq, checks }));
     }
 
-    const MASCOTS = {
-      home: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="60" cy="68" r="36" fill="#f5d0b5"/>
-        <path d="M30 48c-8-14 4-28 18-24 6-12 24-12 30 0 14-4 26 10 18 24H30z" fill="#fff"/>
-        <rect x="30" y="45" width="60" height="8" rx="3" fill="#e7e5e4"/>
-        <circle cx="48" cy="68" r="4" fill="#292524"/>
-        <circle cx="72" cy="68" r="4" fill="#292524"/>
-        <path d="M46 82q14 10 28 0" stroke="#7c2d12" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      </svg>`,
-      pro: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="60" cy="68" r="34" fill="#f0c3a0"/>
-        <g transform="rotate(-8 60 36)">
-          <path d="M28 46c-8-15 6-28 20-23 6-12 24-12 30 0 14-5 26 8 18 23H28z" fill="#fafaf9"/>
-          <rect x="28" y="43" width="64" height="8" rx="3" fill="#ea580c"/>
-        </g>
-        <rect x="35" y="61" width="22" height="11" rx="4" fill="#0c0a09"/>
-        <rect x="63" y="61" width="22" height="11" rx="4" fill="#0c0a09"/>
-        <rect x="55" y="64" width="10" height="3" fill="#0c0a09"/>
-        <path d="M48 84q14 7 24-2" stroke="#451a03" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      </svg>`,
-      pit: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-        <path d="M28 60c-6-12 6-20 10-32M112 62c6-12-4-22-8-34" stroke="rgba(255,255,255,0.45)" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <ellipse cx="70" cy="48" rx="52" ry="12" fill="#292524"/>
-        <path d="M38 46c4-22 14-30 32-30s28 8 32 30H38z" fill="#3f3a36"/>
-        <rect x="39" y="39" width="62" height="7" rx="3" fill="#991b1b"/>
-        <circle cx="70" cy="70" r="27" fill="#e8b896"/>
-        <path d="M44 65h22v11c0 5-5 8-11 8s-11-3-11-8V65zm30 0h22v11c0 5-5 8-11 8s-11-3-11-8V65z" fill="#0c0a09" stroke="#a8a29e" stroke-width="1.5"/>
-        <line x1="66" y1="68" x2="74" y2="68" stroke="#a8a29e" stroke-width="2"/>
-        <path d="M44 76c0 24 14 38 26 38s26-14 26-38c-8 6-16 8-26 8s-18-2-26-8z" fill="#1c1917"/>
-        <path d="M52 86c8-5 28-5 36 0" stroke="#44403c" stroke-width="2.5" fill="none"/>
-        <path d="M34 114h72l6 26H28l6-26z" fill="#78350f"/>
-        <rect x="44" y="114" width="6" height="26" fill="#451a03"/>
-        <rect x="90" y="114" width="6" height="26" fill="#451a03"/>
-      </svg>`
+    const MASCOT_ART = {
+      home: { src: 'chef-home.jpg', alt: 'Cartoon Home Cook holding a wooden spoon' },
+      pro:  { src: 'chef-pro.jpg',  alt: 'Cartoon Pro Cook holding tongs' },
+      pit:  { src: 'chef-pit.jpg',  alt: 'Cartoon Deep South Pit Boss with Stetson and smoke' }
     };
 
     const BATCHES = {
@@ -531,7 +510,8 @@
 
     function render() {
       document.body.dataset.mode = mode;
-      document.getElementById('mascot-slot').innerHTML = MASCOTS[mode];
+      const art = MASCOT_ART[mode];
+      document.getElementById('mascot-slot').innerHTML = `<img src="${art.src}" alt="${art.alt}" />`;
       const b = BATCHES[batch];
       const modeNames = {
         home: 'Home Cook · Easy Weeknight',
