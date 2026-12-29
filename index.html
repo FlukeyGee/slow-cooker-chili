@@ -138,22 +138,21 @@
       background: rgba(18,16,15,0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      gap: 8px;
-      justify-content: center;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
     .nav-btn {
-      flex: 1;
-      max-width: 210px;
       border: 1px solid var(--border);
       background: var(--card);
       color: #d6d3d1;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 11px 12px;
+      padding: 10px 8px;
       border-radius: 12px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .nav-btn.active {
       background: #fafaf9;
@@ -268,6 +267,38 @@
     .item-icon { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
     .item-name { flex: 1; font-size: 14px; color: #f5f5f4; line-height: 1.3; }
     .item-qty { font-size: 13px; font-weight: 700; color: #fdba74; text-align: right; white-space: nowrap; }
+    .side-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .side-toggle-row.active-side {
+      border-color: var(--accent);
+      background: rgba(234, 88, 12, 0.12);
+    }
+    .side-pill {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #0c0a09;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .side-toggle-row.active-side .side-pill {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
     .step-card {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -368,7 +399,8 @@
   </header>
 
   <nav class="top-nav">
-    <button class="nav-btn active" id="nav-cook">🔥 Cook (Prep &amp; Method)</button>
+    <button class="nav-btn active" id="nav-cook">🔥 Cook</button>
+    <button class="nav-btn" id="nav-sides">🥑 Sides</button>
     <button class="nav-btn" id="nav-shop">🛒 Shop</button>
   </nav>
 
@@ -385,7 +417,7 @@
           <div class="card-header">
             <div>
               <div class="card-title">Main Ingredients</div>
-              <div class="card-sub">Whole-tin scaling — zero half-tins left over.</div>
+              <div class="card-sub">Whole-pack &amp; whole-tin scaling — zero waste.</div>
             </div>
             <div class="pill-toggle">
               <button data-set-unit="tsp" class="active">tsp</button>
@@ -399,7 +431,7 @@
           <div class="card-header">
             <div>
               <div class="card-title" id="stage1-title">Stage 1 — Bloom in Pan</div>
-              <div class="card-sub">Toasted in oil with the aromatics right before slow cooking.</div>
+              <div class="card-sub">Toasted with the aromatics right before slow cooking.</div>
             </div>
           </div>
           <div id="prep-stage1-list"></div>
@@ -448,6 +480,64 @@
       </div>
     </section>
 
+    <!-- SIDES VIEW -->
+    <section id="view-sides" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Choose Sides for All Cooks</div>
+            <div class="card-sub">Toggle on to add their ingredients straight into the Shop list for Home, Pro &amp; Pit Boss.</div>
+          </div>
+        </div>
+
+        <div class="side-toggle-row" id="toggle-side-pico">
+          <div>
+            <div class="step-title">🍅 Fresh Pico de Gallo</div>
+            <div class="card-sub">Crisp, zesty tomato, onion, coriander &amp; lime to cut rich beef.</div>
+          </div>
+          <div class="side-pill" id="pill-pico">OFF</div>
+        </div>
+
+        <div class="side-toggle-row" id="toggle-side-guac">
+          <div>
+            <div class="step-title">🥑 Chunky Guacamole</div>
+            <div class="card-sub">Smashed ripe avocados, lime juice, coriander &amp; pinch of salt.</div>
+          </div>
+          <div class="side-pill" id="pill-guac">OFF</div>
+        </div>
+      </div>
+
+      <div class="card" id="card-pico-prep">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🍅 Pico de Gallo — Prep Card</div>
+            <div class="card-sub">Finely dice everything, toss with lime &amp; chill 15 mins.</div>
+          </div>
+        </div>
+        <div id="pico-prep-list"></div>
+      </div>
+
+      <div class="card" id="card-guac-prep">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🥑 Guacamole — Prep Card</div>
+            <div class="card-sub">Mash coarsely so it stays chunky; press clingfilm to surface.</div>
+          </div>
+        </div>
+        <div id="guac-prep-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Sides Shopping List</div>
+            <div class="card-sub">Shared across all chef modes &amp; synced to Shop.</div>
+          </div>
+        </div>
+        <div id="sides-shop-list"></div>
+      </div>
+    </section>
+
     <!-- SHOP VIEW -->
     <section id="view-shop" class="hidden">
       <div class="card">
@@ -476,17 +566,18 @@
   </div>
 
   <script>
-    const STATE = JSON.parse(localStorage.getItem('gareth_chili_state_v2') || '{}');
+    const STATE = JSON.parse(localStorage.getItem('gareth_chili_state_v3') || '{}');
     let mode = STATE.mode || 'pit';
     let batch = STATE.batch || 'family';
     let unit = STATE.unit || 'tsp';
     let bbq = STATE.bbq || 'off';
-    let topView = 'cook';
-    let subView = 'prep';
+    let topView = STATE.topView || 'cook';
+    let subView = STATE.subView || 'prep';
     let checks = STATE.checks || {};
+    let sides = STATE.sides || { pico: false, guac: false };
 
     function save() {
-      localStorage.setItem('gareth_chili_state_v2', JSON.stringify({ mode, batch, unit, bbq, checks }));
+      localStorage.setItem('gareth_chili_state_v3', JSON.stringify({ mode, batch, unit, bbq, topView, subView, checks, sides }));
     }
 
     const MASCOT_ART = {
@@ -496,9 +587,9 @@
     };
 
     const BATCHES = {
-      small:  { label: 'Small',  serves: '4–5',   vol: '~3.2L', mult: 1,   beef: '500g',  chuck: '400g', toms: '1 tin (400g)',  beans: '1 tin (400g)',  stock: '150ml', peppers: '1', onions: '1', garlic: '3 cloves' },
-      family: { label: 'Family', serves: '6–8',   vol: '~4.8L', mult: 1.5, beef: '750g',  chuck: '600g', toms: '2 tins (800g)', beans: '2 tins (800g)', stock: '250ml', peppers: '2', onions: '2', garlic: '4 cloves' },
-      crowd:  { label: 'Crowd',  serves: '10–12', vol: '~6.8L', mult: 2,   beef: '1kg',   chuck: '800g', toms: '3 tins (1.2kg)',beans: '3 tins (1.2kg)',stock: '350ml', peppers: '3', onions: '3', garlic: '6 cloves' }
+      small:  { label: 'Small',  serves: '4–5',   vol: '~3.2L', mult: 1,   mince: '500g',  lardons: '100g (half 200g pack)', chuckJoint: '500g whole chuck joint', toms: '1 tin (400g)',   beans: '1 tin (400g)',   stock: '150ml', peppers: '1', onions: '1', garlic: '3 cloves' },
+      family: { label: 'Family', serves: '6–8',   vol: '~4.8L', mult: 1.5, mince: '750g',  lardons: '200g (1 pack)',          chuckJoint: '1kg whole chuck joint',   toms: '2 tins (800g)',  beans: '2 tins (800g)',  stock: '250ml', peppers: '2', onions: '2', garlic: '4 cloves' },
+      crowd:  { label: 'Crowd',  serves: '10–12', vol: '~6.8L', mult: 2,   mince: '1kg',   lardons: '200g–250g (1 pack)',     chuckJoint: '1.5kg whole chuck joint', toms: '3 tins (1.2kg)', beans: '3 tins (1.2kg)', stock: '350ml', peppers: '3', onions: '3', garlic: '6 cloves' }
     };
 
     function fmtSpice(tspVal, gVal) {
@@ -506,6 +597,44 @@
       if (unit === 'g') return `${Math.round(gVal * m)}g`;
       const v = tspVal * m;
       return `${Number.isInteger(v) ? v : v.toFixed(1)} tsp`;
+    }
+
+    function getSidePrepItems(kind) {
+      const m = BATCHES[batch].mult;
+      if (kind === 'pico') {
+        return [
+          ['p_tom', '🍅', 'Ripe tomatoes, finely diced', `${Math.max(3, Math.round(4 * m))}`],
+          ['p_on',  '🧅', 'Red or white onion, finely diced', `${Math.max(1, Math.round(1 * m))}`],
+          ['p_cor', '🌿', 'Fresh coriander, finely chopped', `${Math.round(15 * m)}g`],
+          ['p_lim', '🍋', 'Fresh lime juice', `${Math.max(1, Math.round(1 * m))} lime`],
+          ['p_chl', '🌶️', 'Finely diced chilli / jalapeño (optional)', `${Math.max(0.5, Math.round(1 * m * 2)/2)}`]
+        ];
+      }
+      return [
+        ['g_avo', '🥑', 'Ripe avocados, coarsely mashed', `${Math.max(2, Math.round(2 * m))}`],
+        ['g_lim', '🍋', 'Fresh lime juice', `${Math.max(1, Math.round(1 * m))} lime`],
+        ['g_cor', '🌿', 'Fresh coriander, chopped', `${Math.round(10 * m)}g`],
+        ['g_slt', '🧂', 'Sea salt & black pepper', 'To taste']
+      ];
+    }
+
+    function getActiveSideShopItems() {
+      const m = BATCHES[batch].mult;
+      const list = [];
+      if (sides.pico) {
+        list.push(['sh_p_tom', '🍅', 'Ripe tomatoes (Pico)', `${Math.max(4, Math.round(4 * m))}–${Math.max(6, Math.round(6 * m))}`]);
+        list.push(['sh_p_on',  '🧅', 'Red or white onion (Pico)', `${Math.max(1, Math.round(1 * m))}`]);
+        list.push(['sh_p_cor', '🌿', 'Fresh coriander bunch (Pico)', '1 bunch']);
+        list.push(['sh_p_lim', '🍋', 'Fresh limes (Pico)', `${Math.max(1, Math.round(1 * m))}–2`]);
+      }
+      if (sides.guac) {
+        list.push(['sh_g_avo', '🥑', 'Ripe avocados (Guac)', `${Math.max(2, Math.round(2 * m))}–${Math.max(4, Math.round(4 * m))}`]);
+        if (!sides.pico) {
+          list.push(['sh_g_lim', '🍋', 'Fresh limes (Guac)', `${Math.max(1, Math.round(1 * m))}–2`]);
+          list.push(['sh_g_cor', '🌿', 'Fresh coriander bunch (Guac)', '1 bunch']);
+        }
+      }
+      return list;
     }
 
     function render() {
@@ -528,12 +657,14 @@
       document.querySelectorAll('[data-set-bbq]').forEach(el => el.classList.toggle('active', el.dataset.setBbq === bbq));
 
       document.getElementById('bbq-sub').textContent = bbq === 'on'
-        ? (mode === 'pit' ? 'ON: 1½–2 hr indirect charcoal smoke on chuck steak' : mode === 'pro' ? 'ON: Over-the-Top (OTT) smoked chili over coals' : 'ON: Blister peppers & onions on the grill')
+        ? (mode === 'pit' ? 'ON: 1½–2 hr indirect charcoal smoke on 7–10cm chuck chunks' : mode === 'pro' ? 'ON: Over-the-Top (OTT) smoked chili over coals' : 'ON: Blister peppers & onions on the grill')
         : (mode === 'pit' ? 'OFF: Indoor dry cast-iron/frying pan pepper char (no open flame)' : 'OFF: Standard indoor hob & slow cooker');
 
       renderPrep();
       renderMethod();
+      renderSides();
       renderShop();
+      applyViews();
     }
 
     function rowHTML(id, icon, name, qty) {
@@ -548,17 +679,26 @@
 
     function renderPrep() {
       const b = BATCHES[batch];
-      const mainItems = [
-        ['m_beef', '🥩', mode === 'pit' ? 'Beef mince (12–15% fat)' : 'Beef mince (10–12% fat)', b.beef],
-        mode === 'pit' ? ['m_chuck', '🍖', 'Diced chuck steak', b.chuck] : null,
+      const mainItems = [];
+      if (mode === 'pit') {
+        mainItems.push(['m_chuck', '🥩', 'Whole chuck joint — cut into 7–10cm chunks', b.chuckJoint]);
+        mainItems.push(['m_lard',  '🥓', 'Smoked bacon lardons (rendered first)', b.lardons]);
+      } else if (mode === 'pro') {
+        mainItems.push(['m_mince', '🥩', 'Beef mince (10–12% fat)', b.mince]);
+        mainItems.push(['m_lard',  '🥓', 'Smoked bacon lardons (rendered first)', b.lardons]);
+      } else {
+        mainItems.push(['m_mince', '🥩', 'Beef mince (5–12% fat)', b.mince]);
+      }
+
+      mainItems.push(
         ['m_onion', '🧅', 'Onions, diced', b.onions],
-        ['m_pep', '🫑', mode === 'pit' ? 'Bell peppers (for charring)' : 'Bell peppers, diced', b.peppers],
-        ['m_gar', '🧄', 'Garlic cloves, minced', b.garlic],
-        ['m_tom', '🥫', 'Chopped tomatoes', b.toms],
-        ['m_bean', '🫘', 'Red kidney beans (drained)', b.beans],
+        ['m_pep',   '🫑', mode === 'pit' ? 'Bell peppers (for charring)' : 'Bell peppers, diced', b.peppers],
+        ['m_gar',   '🧄', 'Garlic cloves, minced', b.garlic],
+        ['m_tom',   '🥫', 'Chopped tomatoes', b.toms],
+        ['m_bean',  '🫘', 'Red kidney beans (drained)', b.beans],
         ['m_stock', '🥣', 'Rich beef stock', b.stock],
         ['m_paste', '🍅', 'Tomato purée', `${Math.round(2 * b.mult)} tbsp`]
-      ].filter(Boolean);
+      );
       document.getElementById('prep-main-list').innerHTML = mainItems.map(i => rowHTML(...i)).join('');
 
       const s1 = [
@@ -589,28 +729,32 @@
     function renderMethod() {
       const steps = [];
       if (mode === 'pit' && bbq === 'on') {
-        steps.push(['Indirect Smoke the Chuck', 'Smoke the diced chuck over indirect charcoal with oak/hickory chunks for 1½–2 hours until deeply mahogany and smoky.']);
+        steps.push(['Cut 7–10cm Chunks & Indirect Smoke', 'Slice the whole chuck joint into big 7–10cm chunks (3–4 pieces per kg) so they hold shape over 8 hours. Smoke over indirect charcoal with oak/hickory for 1½–2 hours.']);
       } else if (mode === 'pit' && bbq === 'off') {
-        steps.push(['Dry-Pan Char the Peppers (Indoor)', 'Halve & deseed peppers. Press skin-side down into a piping-hot DRY heavy frying pan until dark blisters appear (no oil, no open flame). Roughly dice — leaving the softened skins on is completely fine.']);
+        steps.push(['Cut 7–10cm Chunks & Char Peppers', 'Cut the whole chuck joint into big 7–10cm chunks. Halve & deseed peppers and press skin-side down into a piping-hot DRY heavy pan until blistered (no oil, no open flame).']);
       } else if (mode === 'pro' && bbq === 'on') {
-        steps.push(['Over-the-Top (OTT) Prep', 'Set the raw beef mince in a ball on a wire rack right over the open slow-cooker insert/Dutch oven on the BBQ so smoky drippings rain into the chili.']);
+        steps.push(['Over-the-Top (OTT) Prep', 'Set the beef mince in a ball on a wire rack right over the open slow-cooker insert/Dutch oven on the BBQ so smoky drippings rain into the chili.']);
       } else if (mode === 'home' && bbq === 'on') {
         steps.push(['Grill the Veg', 'Char the halved peppers and onions over hot grill grates for 6–8 minutes before dicing.']);
       } else {
         steps.push(['Prep the Veg', 'Finely dice onions, peppers, and garlic ready for the pan.']);
       }
 
-      steps.push(['Brown & Bloom', mode === 'home'
-        ? 'Brown beef mince in a hot pan, soften onions & peppers, then stir in tomato purée and all spices for 1 minute until fragrant.'
-        : 'Hard-sear the meat in batches, soften aromatics, and bloom ONLY the Stage 1 spices and tomato purée for 90 seconds.']);
+      steps.push(['Render Lardons & Bloom', mode === 'home'
+        ? 'Brown 5–12% beef mince in a hot pan, soften onions & peppers, then stir in tomato purée and all spices for 1 minute until fragrant.'
+        : (mode === 'pit'
+            ? 'Crisp smoked bacon lardons first, hard-sear the 7–10cm chuck chunks in the rendered fat, soften aromatics, and bloom ONLY Stage 1 spices + tomato purée for 90 seconds.'
+            : 'Crisp smoked bacon lardons first, brown 10–12% beef mince, soften aromatics, and bloom ONLY Stage 1 spices + tomato purée for 90 seconds.')]);
 
       steps.push(['Slow Cook Low & Slow', 'Tip everything into the slow cooker with chopped tomatoes, beef stock, and drained kidney beans. Cook on LOW for 6–7½ hours (or HIGH for 4 hours).']);
 
       if (mode !== 'home') {
-        steps.push(['Stage 2 Final 25-Min Dump', 'In the last 25 minutes, stir in your Stage 2 bowl (dark chocolate/cocoa, MSG, cider vinegar/lime, espresso powder). Taste and adjust salt & heat.']);
+        steps.push(['Shred (Pit Boss) & Stage 2 Dump', mode === 'pit'
+          ? 'Pull the big chuck chunks into thick strands with two forks, then stir in Stage 2 (dark chocolate/cocoa, MSG, cider vinegar/lime, espresso powder) for the final 25 minutes.'
+          : 'In the last 25 minutes, stir in your Stage 2 bowl (dark chocolate/cocoa, MSG, cider vinegar/lime, espresso powder). Taste and adjust seasoning.']);
       }
 
-      steps.push(['Rest & Serve', 'Rest 10–15 minutes with the lid cracked so the sauce thickens and glosses up. Serve with rice, soured cream, grated cheddar, and sliced jalapeños.']);
+      steps.push(['Rest & Serve', 'Rest 10–15 minutes with the lid cracked so the sauce thickens and glosses up. Serve with rice and your chosen Pico de Gallo or Guacamole.']);
 
       document.getElementById('method-steps').innerHTML = steps.map((s, idx) => {
         const id = `step_${mode}_${bbq}_${idx}`;
@@ -625,26 +769,55 @@
       }).join('');
     }
 
+    function renderSides() {
+      const picoRow = document.getElementById('toggle-side-pico');
+      const guacRow = document.getElementById('toggle-side-guac');
+      picoRow.classList.toggle('active-side', !!sides.pico);
+      guacRow.classList.toggle('active-side', !!sides.guac);
+      document.getElementById('pill-pico').textContent = sides.pico ? 'IN CART' : 'OFF';
+      document.getElementById('pill-guac').textContent = sides.guac ? 'IN CART' : 'OFF';
+
+      document.getElementById('pico-prep-list').innerHTML = getSidePrepItems('pico').map(i => rowHTML(...i)).join('');
+      document.getElementById('guac-prep-list').innerHTML = getSidePrepItems('guac').map(i => rowHTML(...i)).join('');
+
+      const activeItems = getActiveSideShopItems();
+      const wrap = document.getElementById('sides-shop-list');
+      if (!activeItems.length) {
+        wrap.innerHTML = `<div class="card-sub">No sides selected yet. Toggle Pico de Gallo or Guacamole above to add them to the Shop list for all cooks.</div>`;
+      } else {
+        wrap.innerHTML = activeItems.map(i => rowHTML(...i)).join('');
+      }
+    }
+
     function renderShop() {
       const b = BATCHES[batch];
+      const meatItems = [];
+      if (mode === 'pit') {
+        meatItems.push(['sh_chuck', '🥩', 'Whole chuck joint (cut into 7–10cm chunks)', b.chuckJoint]);
+        meatItems.push(['sh_lard',  '🥓', 'Smoked bacon lardons', b.lardons]);
+      } else if (mode === 'pro') {
+        meatItems.push(['sh_mince', '🥩', 'Beef mince pack (10–12% fat)', b.mince]);
+        meatItems.push(['sh_lard',  '🥓', 'Smoked bacon lardons', b.lardons]);
+      } else {
+        meatItems.push(['sh_mince', '🥩', 'Beef mince pack (5–12% fat)', b.mince]);
+      }
+
+      const sideShop = getActiveSideShopItems();
       const aisles = [
-        { title: '🥩 Meat Counter', items: [
-          ['sh_beef', '🥩', 'Beef mince pack', b.beef],
-          mode === 'pit' ? ['sh_chuck', '🍖', 'Diced chuck / braising steak', b.chuck] : null
-        ].filter(Boolean) },
+        { title: '🥩 Meat Counter', items: meatItems },
         { title: '🥦 Fresh Veg', items: [
-          ['sh_on', '🧅', 'Onions', b.onions],
+          ['sh_on',  '🧅', 'Onions', b.onions],
           ['sh_pep', '🫑', 'Bell peppers', b.peppers],
           ['sh_gar', '🧄', 'Garlic bulb', '1 bulb']
         ] },
         { title: '🥫 Tins & Jars', items: [
-          ['sh_tom', '🥫', 'Tins of chopped tomatoes', b.toms],
+          ['sh_tom',  '🥫', 'Tins of chopped tomatoes', b.toms],
           ['sh_bean', '🫘', 'Tins of red kidney beans', b.beans],
           ['sh_past', '🍅', 'Tube of tomato purée', '1 tube'],
           mode !== 'home' ? ['sh_choc', '🍫', 'Dark chocolate bar (70%+)', '1 bar'] : null
         ].filter(Boolean) },
         { title: '🧂 Check Your Cupboard', items: [
-          ['sh_st', '🥣', 'Beef stock cubes / pot', '1 pack'],
+          ['sh_st',  '🥣', 'Beef stock cubes / pot', '1 pack'],
           ['sh_sp1', '🌶️', 'Smoked paprika', 'Check jar'],
           ['sh_sp2', '🫙', 'Ground cumin & coriander', 'Check jars'],
           ['sh_sp3', '🍃', 'Dried oregano & chilli powder', 'Check jars'],
@@ -653,12 +826,31 @@
         ].filter(Boolean) }
       ];
 
+      if (sideShop.length) {
+        aisles.push({ title: '🥑 Selected Sides (All Cooks)', items: sideShop });
+      }
+
       document.getElementById('shop-aisles').innerHTML = aisles.map(a => `
         <div class="card">
           <div class="card-title" style="margin-bottom:8px;">${a.title}</div>
           ${a.items.map(i => rowHTML(...i)).join('')}
         </div>
       `).join('');
+    }
+
+    function applyViews() {
+      document.getElementById('nav-cook').classList.toggle('active', topView === 'cook');
+      document.getElementById('nav-sides').classList.toggle('active', topView === 'sides');
+      document.getElementById('nav-shop').classList.toggle('active', topView === 'shop');
+
+      document.getElementById('view-cook').classList.toggle('hidden', topView !== 'cook');
+      document.getElementById('view-sides').classList.toggle('hidden', topView !== 'sides');
+      document.getElementById('view-shop').classList.toggle('hidden', topView !== 'shop');
+
+      document.getElementById('sub-prep').classList.toggle('active', subView === 'prep');
+      document.getElementById('sub-method').classList.toggle('active', subView === 'method');
+      document.getElementById('panel-prep').classList.toggle('hidden', subView !== 'prep');
+      document.getElementById('panel-method').classList.toggle('hidden', subView !== 'method');
     }
 
     document.addEventListener('click', (e) => {
@@ -671,45 +863,59 @@
       const qBtn = e.target.closest('[data-set-bbq]');
       if (qBtn) { bbq = qBtn.dataset.setBbq; save(); render(); return; }
 
+      if (e.target.closest('#toggle-side-pico')) {
+        sides.pico = !sides.pico;
+        save();
+        renderSides();
+        renderShop();
+        return;
+      }
+      if (e.target.closest('#toggle-side-guac')) {
+        sides.guac = !sides.guac;
+        save();
+        renderSides();
+        renderShop();
+        return;
+      }
+
       const ck = e.target.closest('[data-check]');
       if (ck) {
         const id = ck.dataset.check;
         checks[id] = !checks[id];
         save();
-        render();
+        renderPrep();
+        renderMethod();
+        renderSides();
+        renderShop();
       }
     });
 
-    document.getElementById('nav-cook').onclick = () => {
-      topView = 'cook';
-      document.getElementById('nav-cook').classList.add('active');
-      document.getElementById('nav-shop').classList.remove('active');
-      document.getElementById('view-cook').classList.remove('hidden');
-      document.getElementById('view-shop').classList.add('hidden');
-    };
-    document.getElementById('nav-shop').onclick = () => {
-      topView = 'shop';
-      document.getElementById('nav-shop').classList.add('active');
-      document.getElementById('nav-cook').classList.remove('active');
-      document.getElementById('view-shop').classList.remove('hidden');
-      document.getElementById('view-cook').classList.add('hidden');
-    };
-    document.getElementById('sub-prep').onclick = () => {
-      document.getElementById('sub-prep').classList.add('active');
-      document.getElementById('sub-method').classList.remove('active');
-      document.getElementById('panel-prep').classList.remove('hidden');
-      document.getElementById('panel-method').classList.add('hidden');
-    };
-    document.getElementById('sub-method').onclick = () => {
-      document.getElementById('sub-method').classList.add('active');
-      document.getElementById('sub-prep').classList.remove('active');
-      document.getElementById('panel-method').classList.remove('hidden');
-      document.getElementById('panel-prep').classList.add('hidden');
-    };
+    document.getElementById('nav-cook').onclick = () => { topView = 'cook'; save(); applyViews(); };
+    document.getElementById('nav-sides').onclick = () => { topView = 'sides'; save(); applyViews(); };
+    document.getElementById('nav-shop').onclick = () => { topView = 'shop'; save(); applyViews(); };
+
+    document.getElementById('sub-prep').onclick = () => { subView = 'prep'; save(); applyViews(); };
+    document.getElementById('sub-method').onclick = () => { subView = 'method'; save(); applyViews(); };
 
     document.getElementById('copy-shop-btn').onclick = async () => {
       const b = BATCHES[batch];
-      const text = `Chili Shopping List (${mode.toUpperCase()} · ${b.label})\n- Beef mince: ${b.beef}${mode === 'pit' ? `\n- Diced chuck: ${b.chuck}` : ''}\n- Onions: ${b.onions}\n- Bell peppers: ${b.peppers}\n- Garlic: 1 bulb\n- Chopped tomatoes: ${b.toms}\n- Kidney beans: ${b.beans}\n- Tomato purée: 1 tube\n- Beef stock, smoked paprika, cumin, coriander, oregano, chilli powder${mode !== 'home' ? ', dark chocolate, MSG, cider vinegar' : ''}`;
+      const sideLines = getActiveSideShopItems().map(i => `- ${i[2]}: ${i[3]}`);
+      const meatLine = mode === 'pit'
+        ? `- ${b.chuckJoint}
+- Bacon lardons: ${b.lardons}`
+        : (mode === 'pro' ? `- Beef mince (10–12%): ${b.mince}
+- Bacon lardons: ${b.lardons}` : `- Beef mince (5–12%): ${b.mince}`);
+      const text = `Chili Shopping List (${mode.toUpperCase()} · ${b.label})
+${meatLine}
+- Onions: ${b.onions}
+- Bell peppers: ${b.peppers}
+- Garlic: 1 bulb
+- Chopped tomatoes: ${b.toms}
+- Kidney beans: ${b.beans}
+- Tomato purée: 1 tube${sideLines.length ? '
+Sides:
+' + sideLines.join('
+') : ''}`;
       try { await navigator.clipboard.writeText(text); alert('Shopping list copied!'); } catch { alert(text); }
     };
 

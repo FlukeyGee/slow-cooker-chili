@@ -1,7 +1,7 @@
 {
   "name": "Gareth's Slow Cooker Beef Chili",
   "short_name": "Chili",
-  "description": "Offline slow cooker beef chili recipe with Home Cook, Pro Cook & Pit Boss modes, whole-tin scaling, and supermarket shopping list.",
+  "description": "Offline slow cooker beef chili recipe with Home Cook, Pro Cook & Pit Boss modes, whole-pack scaling, sides & supermarket list.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#1c1917",
