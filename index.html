@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gareth's Slow Cooker Beef Chili</title>
+  <meta name="theme-color" content="#1c1917" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Chili" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <style>
+    :root {
+      --bg: #12100f;
+      --card: #1c1917;
+      --card-2: #292524;
+      --text: #fafaf9;
+      --muted: #a8a29e;
+      --accent: #ea580c;
+      --accent-2: #dc2626;
+      --border: rgba(255,255,255,0.09);
+      --hero-bg: radial-gradient(circle at 50% 25%, #7c2d12 0%, #29130c 55%, #12100f 100%);
+    }
+    body[data-mode="home"] {
+      --accent: #d97706;
+      --hero-bg: radial-gradient(circle at 50% 25%, #78350f 0%, #27170d 55%, #12100f 100%);
+    }
+    body[data-mode="pro"] {
+      --accent: #ea580c;
+      --hero-bg: radial-gradient(circle at 50% 25%, #9a3412 0%, #31120c 55%, #12100f 100%);
+    }
+    body[data-mode="pit"] {
+      --accent: #b91c1c;
+      --hero-bg: radial-gradient(circle at 50% 25%, #7f1d1d 0%, #1f1414 55%, #0c0a09 100%);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    .hero {
+      background: var(--hero-bg);
+      padding: 28px 16px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(0,0,0,0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      margin-bottom: 6px;
+    }
+    .hero-depth {
+      position: relative;
+      height: 168px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 6px;
+      max-width: 360px;
+    }
+    .hero-big-text {
+      position: absolute;
+      top: 10px;
+      left: 0; right: 0;
+      font-size: 86px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.16);
+      line-height: 1;
+      user-select: none;
+    }
+    .mascot {
+      position: relative;
+      z-index: 2;
+      width: 152px;
+      height: 152px;
+      margin-top: 18px;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.55));
+    }
+    .hero-meta {
+      font-size: 13px;
+      color: #d6d3d1;
+      margin-bottom: 14px;
+    }
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(0,0,0,0.38);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+      max-width: 400px;
+      margin: 0 auto 10px;
+    }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: #d6d3d1;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+    .seg button.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(18,16,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+    .nav-btn {
+      flex: 1;
+      max-width: 210px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #d6d3d1;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      background: #fafaf9;
+      color: #1c1917;
+      border-color: #fafaf9;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+    .sub-tabs button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .sub-tabs button.active {
+      background: var(--card-2);
+      color: #fff;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .pill-toggle {
+      display: inline-flex;
+      background: #0c0a09;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .pill-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-toggle button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 4px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+    }
+    .item-row:last-child { border-bottom: 0; }
+    .item-row.checked .item-name,
+    .item-row.checked .item-qty {
+      text-decoration: line-through;
+      opacity: 0.45;
+    }
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid #57534e;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #fff;
+    }
+    .item-row.checked .check-box {
+      background: #16a34a;
+      border-color: #16a34a;
+    }
+    .item-icon { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
+    .item-name { flex: 1; font-size: 14px; color: #f5f5f4; line-height: 1.3; }
+    .item-qty { font-size: 13px; font-weight: 700; color: #fdba74; text-align: right; white-space: nowrap; }
+    .step-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 11px;
+      cursor: pointer;
+    }
+    .step-card.done { opacity: 0.5; }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-card.done .step-num { background: #16a34a; }
+    .step-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; color: #fff; }
+    .step-text { font-size: 13.5px; color: #d6d3d1; line-height: 1.48; }
+    .timer-box {
+      text-align: center;
+      padding: 16px;
+      background: #0c0a09;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-top: 8px;
+    }
+    .timer-display {
+      font-size: 38px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      margin: 6px 0 12px;
+      color: #fde68a;
+    }
+    .btn {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: var(--card-2);
+      color: #f5f5f4;
+      border: 1px solid var(--border);
+    }
+    .hidden { display: none !important; }
+    #pwa-banner {
+      display: none;
+      position: fixed;
+      left: 12px; right: 12px; bottom: 14px;
+      z-index: 9999;
+      background: #1c1917;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body data-mode="pit">
+
+  <header class="hero">
+    <div class="hero-badge" id="mode-badge">Pit Boss · Deep South Smoke</div>
+    <div class="hero-depth">
+      <div class="hero-big-text">CHILI</div>
+      <div class="mascot" id="mascot-slot"></div>
+    </div>
+    <div class="hero-meta" id="hero-meta">Prep 25m · Cook 7.5h · Serves 6–8 · ~4.8L</div>
+
+    <div class="seg" role="group" aria-label="Cooking Mode">
+      <button data-set-mode="home">Home Cook</button>
+      <button data-set-mode="pro">Pro Cook</button>
+      <button data-set-mode="pit" class="active">Pit Boss</button>
+    </div>
+
+    <div class="seg" role="group" aria-label="Batch Size">
+      <button data-set-batch="small">Small</button>
+      <button data-set-batch="family" class="active">Family</button>
+      <button data-set-batch="crowd">Crowd</button>
+    </div>
+  </header>
+
+  <nav class="top-nav">
+    <button class="nav-btn active" id="nav-cook">🔥 Cook (Prep &amp; Method)</button>
+    <button class="nav-btn" id="nav-shop">🛒 Shop</button>
+  </nav>
+
+  <main class="container">
+    <!-- COOK VIEW -->
+    <section id="view-cook">
+      <div class="sub-tabs">
+        <button id="sub-prep" class="active">Prep &amp; Quantities</button>
+        <button id="sub-method">Method &amp; Timer</button>
+      </div>
+
+      <div id="panel-prep">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Main Ingredients</div>
+              <div class="card-sub">Whole-tin scaling — zero half-tins left over.</div>
+            </div>
+            <div class="pill-toggle">
+              <button data-set-unit="tsp" class="active">tsp</button>
+              <button data-set-unit="g">g</button>
+            </div>
+          </div>
+          <div id="prep-main-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title" id="stage1-title">Stage 1 — Bloom in Pan</div>
+              <div class="card-sub">Toasted in oil with the aromatics right before slow cooking.</div>
+            </div>
+          </div>
+          <div id="prep-stage1-list"></div>
+        </div>
+
+        <div class="card" id="stage2-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Stage 2 — Final 25-Min Flavor Dump</div>
+              <div class="card-sub">Stirred in near the end so the bright spice notes stay punchy.</div>
+            </div>
+          </div>
+          <div id="prep-stage2-list"></div>
+        </div>
+      </div>
+
+      <div id="panel-method" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🔥 BBQ / Smoke</div>
+              <div class="card-sub" id="bbq-sub">OFF: Indoor dry-pan charred peppers (no open flame)</div>
+            </div>
+            <div class="pill-toggle">
+              <button data-set-bbq="off" class="active">OFF</button>
+              <button data-set-bbq="on">ON</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="method-steps"></div>
+
+        <div class="card">
+          <div class="card-title">Slow Cooker Timer</div>
+          <div class="card-sub">Tap a preset or start counting down your cook.</div>
+          <div class="timer-box">
+            <div class="timer-display" id="timer-display">07:30:00</div>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn" id="timer-start">Start</button>
+              <button class="btn secondary" id="timer-pause">Pause</button>
+              <button class="btn secondary" id="timer-reset">Reset</button>
+              <button class="btn secondary" id="timer-25">25m Finish</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP VIEW -->
+    <section id="view-shop" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Supermarket List</div>
+            <div class="card-sub">Whole packs, tins &amp; cupboard checks — no spoons or grams.</div>
+          </div>
+          <button class="btn" id="copy-shop-btn">Copy List</button>
+        </div>
+      </div>
+      <div id="shop-aisles"></div>
+    </section>
+  </main>
+
+  <!-- One-Time PWA Install Banner -->
+  <div id="pwa-banner">
+    <div style="font-size:13px;line-height:1.35;">
+      <strong style="display:block;font-size:14px;">Install Chili App</strong>
+      <span id="pwa-msg" style="color:#d6d3d1;">Add to your home screen for offline use.</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-shrink:0;">
+      <button id="pwa-install-btn" class="btn" style="display:none;padding:8px 12px;">Install</button>
+      <button id="pwa-close-btn" class="btn secondary" style="padding:8px 10px;">Got it</button>
+    </div>
+  </div>
+
+  <script>
+    const STATE = JSON.parse(localStorage.getItem('gareth_chili_state_v2') || '{}');
+    let mode = STATE.mode || 'pit';
+    let batch = STATE.batch || 'family';
+    let unit = STATE.unit || 'tsp';
+    let bbq = STATE.bbq || 'off';
+    let topView = 'cook';
+    let subView = 'prep';
+    let checks = STATE.checks || {};
+
+    function save() {
+      localStorage.setItem('gareth_chili_state_v2', JSON.stringify({ mode, batch, unit, bbq, checks }));
+    }
+
+    const MASCOTS = {
+      home: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="68" r="36" fill="#f5d0b5"/>
+        <path d="M30 48c-8-14 4-28 18-24 6-12 24-12 30 0 14-4 26 10 18 24H30z" fill="#fff"/>
+        <rect x="30" y="45" width="60" height="8" rx="3" fill="#e7e5e4"/>
+        <circle cx="48" cy="68" r="4" fill="#292524"/>
+        <circle cx="72" cy="68" r="4" fill="#292524"/>
+        <path d="M46 82q14 10 28 0" stroke="#7c2d12" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>`,
+      pro: `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="68" r="34" fill="#f0c3a0"/>
+        <g transform="rotate(-8 60 36)">
+          <path d="M28 46c-8-15 6-28 20-23 6-12 24-12 30 0 14-5 26 8 18 23H28z" fill="#fafaf9"/>
+          <rect x="28" y="43" width="64" height="8" rx="3" fill="#ea580c"/>
+        </g>
+        <rect x="35" y="61" width="22" height="11" rx="4" fill="#0c0a09"/>
+        <rect x="63" y="61" width="22" height="11" rx="4" fill="#0c0a09"/>
+        <rect x="55" y="64" width="10" height="3" fill="#0c0a09"/>
+        <path d="M48 84q14 7 24-2" stroke="#451a03" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>`,
+      pit: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+        <path d="M28 60c-6-12 6-20 10-32M112 62c6-12-4-22-8-34" stroke="rgba(255,255,255,0.45)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="70" cy="48" rx="52" ry="12" fill="#292524"/>
+        <path d="M38 46c4-22 14-30 32-30s28 8 32 30H38z" fill="#3f3a36"/>
+        <rect x="39" y="39" width="62" height="7" rx="3" fill="#991b1b"/>
+        <circle cx="70" cy="70" r="27" fill="#e8b896"/>
+        <path d="M44 65h22v11c0 5-5 8-11 8s-11-3-11-8V65zm30 0h22v11c0 5-5 8-11 8s-11-3-11-8V65z" fill="#0c0a09" stroke="#a8a29e" stroke-width="1.5"/>
+        <line x1="66" y1="68" x2="74" y2="68" stroke="#a8a29e" stroke-width="2"/>
+        <path d="M44 76c0 24 14 38 26 38s26-14 26-38c-8 6-16 8-26 8s-18-2-26-8z" fill="#1c1917"/>
+        <path d="M52 86c8-5 28-5 36 0" stroke="#44403c" stroke-width="2.5" fill="none"/>
+        <path d="M34 114h72l6 26H28l6-26z" fill="#78350f"/>
+        <rect x="44" y="114" width="6" height="26" fill="#451a03"/>
+        <rect x="90" y="114" width="6" height="26" fill="#451a03"/>
+      </svg>`
+    };
+
+    const BATCHES = {
+      small:  { label: 'Small',  serves: '4–5',   vol: '~3.2L', mult: 1,   beef: '500g',  chuck: '400g', toms: '1 tin (400g)',  beans: '1 tin (400g)',  stock: '150ml', peppers: '1', onions: '1', garlic: '3 cloves' },
+      family: { label: 'Family', serves: '6–8',   vol: '~4.8L', mult: 1.5, beef: '750g',  chuck: '600g', toms: '2 tins (800g)', beans: '2 tins (800g)', stock: '250ml', peppers: '2', onions: '2', garlic: '4 cloves' },
+      crowd:  { label: 'Crowd',  serves: '10–12', vol: '~6.8L', mult: 2,   beef: '1kg',   chuck: '800g', toms: '3 tins (1.2kg)',beans: '3 tins (1.2kg)',stock: '350ml', peppers: '3', onions: '3', garlic: '6 cloves' }
+    };
+
+    function fmtSpice(tspVal, gVal) {
+      const m = BATCHES[batch].mult;
+      if (unit === 'g') return `${Math.round(gVal * m)}g`;
+      const v = tspVal * m;
+      return `${Number.isInteger(v) ? v : v.toFixed(1)} tsp`;
+    }
+
+    function render() {
+      document.body.dataset.mode = mode;
+      document.getElementById('mascot-slot').innerHTML = MASCOTS[mode];
+      const b = BATCHES[batch];
+      const modeNames = {
+        home: 'Home Cook · Easy Weeknight',
+        pro:  'Pro Cook · Layered Depth',
+        pit:  'Pit Boss · Deep South Smoke'
+      };
+      document.getElementById('mode-badge').textContent = modeNames[mode];
+      document.getElementById('hero-meta').textContent =
+        `Prep ${mode === 'home' ? '15m' : mode === 'pro' ? '20m' : '25m'} · Cook ${mode === 'pit' ? '7.5h' : '6h'} · Serves ${b.serves} · ${b.vol}`;
+
+      document.querySelectorAll('[data-set-mode]').forEach(el => el.classList.toggle('active', el.dataset.setMode === mode));
+      document.querySelectorAll('[data-set-batch]').forEach(el => el.classList.toggle('active', el.dataset.setBatch === batch));
+      document.querySelectorAll('[data-set-unit]').forEach(el => el.classList.toggle('active', el.dataset.setUnit === unit));
+      document.querySelectorAll('[data-set-bbq]').forEach(el => el.classList.toggle('active', el.dataset.setBbq === bbq));
+
+      document.getElementById('bbq-sub').textContent = bbq === 'on'
+        ? (mode === 'pit' ? 'ON: 1½–2 hr indirect charcoal smoke on chuck steak' : mode === 'pro' ? 'ON: Over-the-Top (OTT) smoked chili over coals' : 'ON: Blister peppers & onions on the grill')
+        : (mode === 'pit' ? 'OFF: Indoor dry cast-iron/frying pan pepper char (no open flame)' : 'OFF: Standard indoor hob & slow cooker');
+
+      renderPrep();
+      renderMethod();
+      renderShop();
+    }
+
+    function rowHTML(id, icon, name, qty) {
+      const ck = !!checks[id];
+      return `<div class="item-row ${ck ? 'checked' : ''}" data-check="${id}">
+        <div class="check-box">${ck ? '✓' : ''}</div>
+        <div class="item-icon">${icon}</div>
+        <div class="item-name">${name}</div>
+        <div class="item-qty">${qty}</div>
+      </div>`;
+    }
+
+    function renderPrep() {
+      const b = BATCHES[batch];
+      const mainItems = [
+        ['m_beef', '🥩', mode === 'pit' ? 'Beef mince (12–15% fat)' : 'Beef mince (10–12% fat)', b.beef],
+        mode === 'pit' ? ['m_chuck', '🍖', 'Diced chuck steak', b.chuck] : null,
+        ['m_onion', '🧅', 'Onions, diced', b.onions],
+        ['m_pep', '🫑', mode === 'pit' ? 'Bell peppers (for charring)' : 'Bell peppers, diced', b.peppers],
+        ['m_gar', '🧄', 'Garlic cloves, minced', b.garlic],
+        ['m_tom', '🥫', 'Chopped tomatoes', b.toms],
+        ['m_bean', '🫘', 'Red kidney beans (drained)', b.beans],
+        ['m_stock', '🥣', 'Rich beef stock', b.stock],
+        ['m_paste', '🍅', 'Tomato purée', `${Math.round(2 * b.mult)} tbsp`]
+      ].filter(Boolean);
+      document.getElementById('prep-main-list').innerHTML = mainItems.map(i => rowHTML(...i)).join('');
+
+      const s1 = [
+        ['s1_pap', '🌶️', 'Smoked paprika', fmtSpice(2, 6)],
+        ['s1_cum', '🫙', 'Ground cumin', fmtSpice(2, 6)],
+        ['s1_cor', '🌿', 'Ground coriander', fmtSpice(1, 3)],
+        ['s1_ori', '🍃', 'Dried oregano', fmtSpice(1, 2)],
+        ['s1_chl', '🔥', 'Chilli powder (to taste)', fmtSpice(1.5, 4)]
+      ];
+      document.getElementById('stage1-title').textContent = mode === 'home' ? 'Spices — Bloom in Pan' : 'Stage 1 — Bloom in Pan';
+      document.getElementById('prep-stage1-list').innerHTML = s1.map(i => rowHTML(...i)).join('');
+
+      const s2Card = document.getElementById('stage2-card');
+      if (mode === 'home') {
+        s2Card.classList.add('hidden');
+      } else {
+        s2Card.classList.remove('hidden');
+        const s2 = [
+          ['s2_msg', '✨', 'MSG (umami boost)', fmtSpice(0.5, 2)],
+          ['s2_coc', '🍫', 'Dark chocolate (70%+) or cocoa', `${Math.round(15 * b.mult)}g`],
+          ['s2_vin', '🍶', 'Apple cider vinegar or lime juice', `${Math.round(1 * b.mult)} tbsp`],
+          ['s2_cof', '☕', 'Espresso powder (optional)', fmtSpice(0.5, 1)]
+        ];
+        document.getElementById('prep-stage2-list').innerHTML = s2.map(i => rowHTML(...i)).join('');
+      }
+    }
+
+    function renderMethod() {
+      const steps = [];
+      if (mode === 'pit' && bbq === 'on') {
+        steps.push(['Indirect Smoke the Chuck', 'Smoke the diced chuck over indirect charcoal with oak/hickory chunks for 1½–2 hours until deeply mahogany and smoky.']);
+      } else if (mode === 'pit' && bbq === 'off') {
+        steps.push(['Dry-Pan Char the Peppers (Indoor)', 'Halve & deseed peppers. Press skin-side down into a piping-hot DRY heavy frying pan until dark blisters appear (no oil, no open flame). Roughly dice — leaving the softened skins on is completely fine.']);
+      } else if (mode === 'pro' && bbq === 'on') {
+        steps.push(['Over-the-Top (OTT) Prep', 'Set the raw beef mince in a ball on a wire rack right over the open slow-cooker insert/Dutch oven on the BBQ so smoky drippings rain into the chili.']);
+      } else if (mode === 'home' && bbq === 'on') {
+        steps.push(['Grill the Veg', 'Char the halved peppers and onions over hot grill grates for 6–8 minutes before dicing.']);
+      } else {
+        steps.push(['Prep the Veg', 'Finely dice onions, peppers, and garlic ready for the pan.']);
+      }
+
+      steps.push(['Brown & Bloom', mode === 'home'
+        ? 'Brown beef mince in a hot pan, soften onions & peppers, then stir in tomato purée and all spices for 1 minute until fragrant.'
+        : 'Hard-sear the meat in batches, soften aromatics, and bloom ONLY the Stage 1 spices and tomato purée for 90 seconds.']);
+
+      steps.push(['Slow Cook Low & Slow', 'Tip everything into the slow cooker with chopped tomatoes, beef stock, and drained kidney beans. Cook on LOW for 6–7½ hours (or HIGH for 4 hours).']);
+
+      if (mode !== 'home') {
+        steps.push(['Stage 2 Final 25-Min Dump', 'In the last 25 minutes, stir in your Stage 2 bowl (dark chocolate/cocoa, MSG, cider vinegar/lime, espresso powder). Taste and adjust salt & heat.']);
+      }
+
+      steps.push(['Rest & Serve', 'Rest 10–15 minutes with the lid cracked so the sauce thickens and glosses up. Serve with rice, soured cream, grated cheddar, and sliced jalapeños.']);
+
+      document.getElementById('method-steps').innerHTML = steps.map((s, idx) => {
+        const id = `step_${mode}_${bbq}_${idx}`;
+        const done = !!checks[id];
+        return `<div class="step-card ${done ? 'done' : ''}" data-check="${id}">
+          <div class="step-num">${done ? '✓' : idx + 1}</div>
+          <div>
+            <div class="step-title">${s[0]}</div>
+            <div class="step-text">${s[1]}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function renderShop() {
+      const b = BATCHES[batch];
+      const aisles = [
+        { title: '🥩 Meat Counter', items: [
+          ['sh_beef', '🥩', 'Beef mince pack', b.beef],
+          mode === 'pit' ? ['sh_chuck', '🍖', 'Diced chuck / braising steak', b.chuck] : null
+        ].filter(Boolean) },
+        { title: '🥦 Fresh Veg', items: [
+          ['sh_on', '🧅', 'Onions', b.onions],
+          ['sh_pep', '🫑', 'Bell peppers', b.peppers],
+          ['sh_gar', '🧄', 'Garlic bulb', '1 bulb']
+        ] },
+        { title: '🥫 Tins & Jars', items: [
+          ['sh_tom', '🥫', 'Tins of chopped tomatoes', b.toms],
+          ['sh_bean', '🫘', 'Tins of red kidney beans', b.beans],
+          ['sh_past', '🍅', 'Tube of tomato purée', '1 tube'],
+          mode !== 'home' ? ['sh_choc', '🍫', 'Dark chocolate bar (70%+)', '1 bar'] : null
+        ].filter(Boolean) },
+        { title: '🧂 Check Your Cupboard', items: [
+          ['sh_st', '🥣', 'Beef stock cubes / pot', '1 pack'],
+          ['sh_sp1', '🌶️', 'Smoked paprika', 'Check jar'],
+          ['sh_sp2', '🫙', 'Ground cumin & coriander', 'Check jars'],
+          ['sh_sp3', '🍃', 'Dried oregano & chilli powder', 'Check jars'],
+          mode !== 'home' ? ['sh_msg', '✨', 'MSG seasoning', 'Check pot'] : null,
+          mode !== 'home' ? ['sh_vin', '🍶', 'Apple cider vinegar / lime', 'Check bottle'] : null
+        ].filter(Boolean) }
+      ];
+
+      document.getElementById('shop-aisles').innerHTML = aisles.map(a => `
+        <div class="card">
+          <div class="card-title" style="margin-bottom:8px;">${a.title}</div>
+          ${a.items.map(i => rowHTML(...i)).join('')}
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('click', (e) => {
+      const mBtn = e.target.closest('[data-set-mode]');
+      if (mBtn) { mode = mBtn.dataset.setMode; save(); render(); return; }
+      const bBtn = e.target.closest('[data-set-batch]');
+      if (bBtn) { batch = bBtn.dataset.setBatch; save(); render(); return; }
+      const uBtn = e.target.closest('[data-set-unit]');
+      if (uBtn) { unit = uBtn.dataset.setUnit; save(); render(); return; }
+      const qBtn = e.target.closest('[data-set-bbq]');
+      if (qBtn) { bbq = qBtn.dataset.setBbq; save(); render(); return; }
+
+      const ck = e.target.closest('[data-check]');
+      if (ck) {
+        const id = ck.dataset.check;
+        checks[id] = !checks[id];
+        save();
+        render();
+      }
+    });
+
+    document.getElementById('nav-cook').onclick = () => {
+      topView = 'cook';
+      document.getElementById('nav-cook').classList.add('active');
+      document.getElementById('nav-shop').classList.remove('active');
+      document.getElementById('view-cook').classList.remove('hidden');
+      document.getElementById('view-shop').classList.add('hidden');
+    };
+    document.getElementById('nav-shop').onclick = () => {
+      topView = 'shop';
+      document.getElementById('nav-shop').classList.add('active');
+      document.getElementById('nav-cook').classList.remove('active');
+      document.getElementById('view-shop').classList.remove('hidden');
+      document.getElementById('view-cook').classList.add('hidden');
+    };
+    document.getElementById('sub-prep').onclick = () => {
+      document.getElementById('sub-prep').classList.add('active');
+      document.getElementById('sub-method').classList.remove('active');
+      document.getElementById('panel-prep').classList.remove('hidden');
+      document.getElementById('panel-method').classList.add('hidden');
+    };
+    document.getElementById('sub-method').onclick = () => {
+      document.getElementById('sub-method').classList.add('active');
+      document.getElementById('sub-prep').classList.remove('active');
+      document.getElementById('panel-method').classList.remove('hidden');
+      document.getElementById('panel-prep').classList.add('hidden');
+    };
+
+    document.getElementById('copy-shop-btn').onclick = async () => {
+      const b = BATCHES[batch];
+      const text = `Chili Shopping List (${mode.toUpperCase()} · ${b.label})\n- Beef mince: ${b.beef}${mode === 'pit' ? `\n- Diced chuck: ${b.chuck}` : ''}\n- Onions: ${b.onions}\n- Bell peppers: ${b.peppers}\n- Garlic: 1 bulb\n- Chopped tomatoes: ${b.toms}\n- Kidney beans: ${b.beans}\n- Tomato purée: 1 tube\n- Beef stock, smoked paprika, cumin, coriander, oregano, chilli powder${mode !== 'home' ? ', dark chocolate, MSG, cider vinegar' : ''}`;
+      try { await navigator.clipboard.writeText(text); alert('Shopping list copied!'); } catch { alert(text); }
+    };
+
+    // Timer
+    let timerSecs = 7.5 * 3600;
+    let timerInt = null;
+    function drawTimer() {
+      const h = String(Math.floor(timerSecs / 3600)).padStart(2, '0');
+      const m = String(Math.floor((timerSecs % 3600) / 60)).padStart(2, '0');
+      const s = String(timerSecs % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${h}:${m}:${s}`;
+    }
+    document.getElementById('timer-start').onclick = () => {
+      if (timerInt) return;
+      timerInt = setInterval(() => { if (timerSecs > 0) { timerSecs--; drawTimer(); } else { clearInterval(timerInt); timerInt = null; } }, 1000);
+    };
+    document.getElementById('timer-pause').onclick = () => { clearInterval(timerInt); timerInt = null; };
+    document.getElementById('timer-reset').onclick = () => { clearInterval(timerInt); timerInt = null; timerSecs = 7.5 * 3600; drawTimer(); };
+    document.getElementById('timer-25').onclick = () => { clearInterval(timerInt); timerInt = null; timerSecs = 25 * 60; drawTimer(); };
+
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // One-Time PWA Install Banner
+    (() => {
+      const KEY = 'chili_pwa_dismissed_v1';
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone || localStorage.getItem(KEY)) return;
+      const banner = document.getElementById('pwa-banner');
+      const msg = document.getElementById('pwa-msg');
+      const installBtn = document.getElementById('pwa-install-btn');
+      const closeBtn = document.getElementById('pwa-close-btn');
+      let deferredPrompt = null;
+      const dismiss = () => { localStorage.setItem(KEY, '1'); banner.style.display = 'none'; };
+      closeBtn.addEventListener('click', dismiss);
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        msg.textContent = 'Add to your home screen for offline use.';
+        installBtn.style.display = 'inline-block';
+        banner.style.display = 'flex';
+      });
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        dismiss();
+      });
+      window.addEventListener('appinstalled', dismiss);
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isSafari = /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent);
+      if (isIOS && isSafari) {
+        msg.textContent = 'Tap Share (↑), then "Add to Home Screen".';
+        banner.style.display = 'flex';
+      }
+    })();
+
+    render();
+    drawTimer();
+  </script>
+</body>
+</html>
